@@ -1,0 +1,11 @@
+@ProvayApi_HostAddress = http://localhost:5019
+
+GET {{ProvayApi_HostAddress}}/usuarios
+Accept: application/json
+
+###
+
+GET {{ProvayApi_HostAddress}}/solicitudes/activas
+Accept: application/json
+
+###
