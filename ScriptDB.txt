@@ -1,0 +1,76 @@
+CREATE TABLE area( 
+    id_area SERIAL PRIMARY KEY, 
+    nombre_area VARCHAR (50) 
+); 
+
+CREATE TABLE usuario( 
+    id_usuario SERIAL PRIMARY KEY, 
+    nombre_usuario VARCHAR (50) 
+); 
+
+CREATE TABLE inventario(
+    id_articulo SERIAL PRIMARY KEY,
+    producto VARCHAR (100) NOT NULL,
+    marca VARCHAR (100),
+    modelo VARCHAR (50),
+    especificacion TEXT,
+    cantidad INT NOT NULL DEFAULT 0
+);
+
+CREATE TABLE solicitud( 
+    id_solicitud SERIAL PRIMARY KEY, 
+    fecha_solicitud DATE NOT NULL DEFAULT CURRENT_DATE, 
+    fecha_asignacion DATE, 
+    fecha_realizacion DATE, 
+    descripcion TEXT NOT NULL, 
+    estado VARCHAR (30) NOT NULL, 
+    prioridad VARCHAR (20) NOT NULL, 
+    riesgo_seguridad VARCHAR (2) NOT NULL, 
+    categoria VARCHAR (30) NOT NULL, 
+    comentarios TEXT, 
+    tipo_servicio VARCHAR (20) NOT NULL, 
+    costo DECIMAL (10, 2) DEFAULT 0.00, 
+    financiamiento VARCHAR (100), 
+    id_usuario_reporta INT REFERENCES usuario(id_usuario), 
+    id_area_equipo INT REFERENCES area(id_area) 
+);
+
+CREATE TABLE solicitud_articulo(
+    id_detalle SERIAL PRIMARY KEY,
+    id_solicitud INT REFERENCES solicitud(id_solicitud),
+    id_articulo INT REFERENCES inventario(id_articulo),
+    cantidad_utilizada INT NOT NULL
+);
+
+CREATE TABLE aire_acondicionado(
+    id_ac SERIAL PRIMARY KEY,
+    id_area INT REFERENCES area(id_area), 
+    marca VARCHAR (50),
+    modelo_serie VARCHAR (100),
+    capacidad VARCHAR (50),
+    corriente VARCHAR (50),
+    estado_general TEXT
+);
+
+CREATE TABLE vehiculo(
+    id_vehiculo SERIAL PRIMARY KEY,
+    marca_modelo VARCHAR (100) NOT NULL,
+    placas VARCHAR (20)
+);
+
+CREATE TABLE revision_vehiculo(
+    id_revision SERIAL PRIMARY KEY,
+    id_vehiculo INT REFERENCES vehiculo(id_vehiculo),
+    id_usuario_revisa INT REFERENCES usuario(id_usuario), 
+    fecha_revision DATE NOT NULL DEFAULT CURRENT_DATE,
+    
+    nivel_agua VARCHAR (50),
+    nivel_aceite VARCHAR (50),
+    carroceria VARCHAR (50),
+    gasolina VARCHAR (50),
+    estado_llantas VARCHAR (50),
+    aire_llantas VARCHAR (50),
+    documentos_guantera VARCHAR (50),
+    ruidos_extranos TEXT,
+    residuos_extranos TEXT
+);

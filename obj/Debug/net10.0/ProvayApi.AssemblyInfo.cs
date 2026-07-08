@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("ProvayApi")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+8658b2fd9578d33daba9946887026f94962d4e34")]
 [assembly: System.Reflection.AssemblyProductAttribute("ProvayApi")]
 [assembly: System.Reflection.AssemblyTitleAttribute("ProvayApi")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
