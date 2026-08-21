@@ -32,3 +32,4 @@
 /home/elnani/Proyectos/ProvayApi/obj/Debug/net10.0/ProvayApi.pdb
 /home/elnani/Proyectos/ProvayApi/obj/Debug/net10.0/ProvayApi.genruntimeconfig.cache
 /home/elnani/Proyectos/ProvayApi/obj/Debug/net10.0/ref/ProvayApi.dll
+/home/elnani/Proyectos/ProvayApi/obj/Debug/net10.0/ProvayApi.sourcelink.json
