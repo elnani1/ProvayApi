@@ -19,9 +19,9 @@ CREATE TABLE inventario(
 
 CREATE TABLE solicitud( 
     id_solicitud SERIAL PRIMARY KEY, 
-    fecha_solicitud DATE NOT NULL DEFAULT CURRENT_DATE, 
-    fecha_asignacion DATE, 
-    fecha_realizacion DATE, 
+    fecha_solicitud TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP, 
+    fecha_asignacion TIMESTAMP, 
+    fecha_realizacion TIMESTAMP, 
     descripcion TEXT NOT NULL, 
     estado VARCHAR (30) NOT NULL, 
     prioridad VARCHAR (20) NOT NULL, 
